@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morgan Service Manager</title>
+<style>
+:root{--bg:#f2f5fa;--cd:#fff;--tx:#1a2438;--mu:#6a778c;--bd:#dce2ec;--pr:#12306b;--ac:#3aa0e8;--sb:#0e2250;--in:#f7f9fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1322;--cd:#152038;--tx:#e6ebf5;--mu:#93a0b8;--bd:#27345a;--pr:#3aa0e8;--sb:#091020;--in:#0f182c}}
+:root[data-theme=dark]{--bg:#0c1322;--cd:#152038;--tx:#e6ebf5;--mu:#93a0b8;--bd:#27345a;--pr:#3aa0e8;--sb:#091020;--in:#0f182c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+#app{display:flex;min-height:100vh}
+.sb{width:232px;background:var(--sb);color:#cfd9ee;padding:14px 10px;flex:none;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto;z-index:20}
+.sb h2{color:#fff;font-size:15px;margin:4px 8px 14px}.sb h2 span{color:var(--ac)}
+.sb a{padding:9px 12px;border-radius:8px;cursor:pointer;color:inherit}.sb a:hover{background:#ffffff14}.sb a.on{background:var(--ac);color:#06182f;font-weight:600}
+.ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;gap:10px;align-items:center;padding:10px 20px;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.top input{flex:1;max-width:480px}
+.main{padding:20px;max-width:1280px;width:100%}
+h1{font-size:21px;margin:0}h3{margin:0}h2{margin-top:0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical}
+.b{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+.b:hover{border-color:var(--ac)}.b.p{background:var(--pr);color:#fff;border-color:var(--pr)}.b.d{color:#c0392b}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;flex-wrap:wrap}.fl{justify-content:flex-start}.fl>*{width:auto;flex:1;min-width:140px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px;display:block;color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:14px 0}
+.st{cursor:pointer;margin:0;border-left:4px solid var(--ac)}.st b{font-size:30px;display:block;color:var(--pr)}.st span,small,.mu{color:var(--mu)}
+.tw{overflow-x:auto;background:var(--cd);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;color:var(--mu);white-space:nowrap}.ac{white-space:nowrap;text-align:right}.ac .b{padding:4px 8px;margin-left:3px}
+.th{width:38px;height:38px;object-fit:cover;border-radius:6px}.big{max-width:240px;max-height:200px;border-radius:8px;display:block;margin:8px 0}
+.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.bd.g{background:#d7f3e2;color:#14663a}.bd.y{background:#fdf1c8;color:#7a5a00}.bd.o{background:#ffe1c7;color:#9a4300}.bd.r{background:#fcd9d6;color:#a3261b}.bd.n{background:#e4e7ec;color:#4b5565}.bd.b{background:#d9ecfb;color:#0b4a7e}
+.bs{width:auto;padding:3px 6px;font-size:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.kv small{display:block}.pre{white-space:pre-wrap;margin:6px 0 0}
+.ar{padding:7px 0;border-bottom:1px solid var(--bd)}.ar small{float:right}.sri{cursor:pointer;margin-bottom:8px;padding:10px 14px}.sri small{margin-left:8px}
+#md{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:50}
+.mc{background:var(--cd);border-radius:14px;padding:18px;width:100%;max-width:720px;margin:auto}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .lb{display:block;font-size:12px;color:var(--mu)}.fg .w{grid-column:1/-1}.fg input,.fg select,.fg textarea{margin-top:3px;color:var(--tx)}
+.bt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.im img{max-width:160px;max-height:120px;border-radius:8px;display:block;margin:4px 0}
+.chip{display:inline-block;background:var(--in);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;margin:2px}.chip a{cursor:pointer;color:#c0392b;margin-left:4px}
+form.in{display:flex;gap:8px;margin:8px 0}.cb{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0;font-size:14px;color:var(--tx)}.cb input{width:auto;margin:0}
+#ts{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111c;color:#fff;padding:8px 16px;border-radius:99px;z-index:60}
+.rh{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--pr);padding-bottom:10px;margin-bottom:10px}.lg{height:52px;min-width:90px;border:1px dashed var(--bd);display:grid;place-items:center;color:var(--mu);font-size:12px;padding:2px 8px;object-fit:contain}
+.menu{display:none}
+@media(max-width:800px){.sb{position:fixed;left:0;transform:translateX(-100%);transition:.2s}.sb.open{transform:none}.menu{display:inline-block}.main{padding:12px}.fg{grid-template-columns:1fr}.top{padding:8px 12px}}
+@media print{.sb,.top,.nopr,#ts{display:none!important}.main{padding:0}body{background:#fff;color:#000}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head>
+<body><div id="app">
+<nav class="sb" id="sb"><h2>Morgan <span>Service Manager</span></h2><div id="nav"></div></nav>
+<div class="ct"><div class="top"><button class="b menu" data-a="menu">☰</button><input id="q" type="search" placeholder="Buscar fábrica, serie, modelo, repuesto o número de parte…"><button class="b" data-a="theme" title="Modo claro/oscuro">◐</button></div>
+<main class="main" id="main"></main></div></div>
+<div id="md" hidden></div><div id="ts" hidden></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ST5=['fabricas','dongles','maquinas','repuestos','soporte'];
+const MS=['Operativa','En mantenimiento','Detenida','Fuera de servicio'];
+const TS=['Soporte técnico','Mantenimiento preventivo','Mantenimiento correctivo','Diagnóstico','Instalación','Actualización de software / dongle','Calibración / ajuste de parámetros','Capacitación'];
+const S={
+fabricas:{t:'Fábricas',s1:'fábrica',f:[['nombre','Nombre de la fábrica','text',1],['pais','País','text'],['ubicacion','Ubicación','text'],['contacto','Persona de contacto','text'],['telefono','Teléfono','tel'],['correo','Correo electrónico','email'],['obs','Observaciones generales','area']],cols:['nombre','pais','ubicacion','contacto','telefono'],flt:[]},
+dongles:{t:'Dongles Morgan',s1:'dongle',f:[['serie','Número de serie','text',1],['fabrica','Fábrica','ref',1,'fabricas'],['software','Software asociado','sel',1,'soft'],['version','Versión del software','text'],['depto','Departamento o área','text'],['equipo','Computadora o máquina asociada','text'],['freg','Fecha de registro','date'],['fact','Última actualización','date'],['foto','Fotografía de la llave USB','img'],['estado','Estado de la licencia','sel',1,['Activa','Pendiente de actualización','Actualizada','Dañada','Extraviada','Inactiva']],['obs','Observaciones','area']],cols:['foto','serie','fabrica','software','version','depto','estado','fact'],flt:['fabrica','software','estado']},
+maquinas:{t:'Maquinaria',s1:'máquina',f:[['fabrica','Fábrica','ref',1,'fabricas'],['fabricante','Fabricante','sel',0,'fab'],['tipo','Tipo de máquina','sel',1,'cat'],['modelo','Modelo','text',1],['serie','Número de serie','text'],['idint','Identificador interno','text'],['anio','Año de fabricación','number'],['estado','Estado operativo','sel',1,MS],['foto','Fotografía de la máquina','img'],['notas','Notas técnicas, recomendaciones y piezas por identificar','area'],['obs','Observaciones','area']],cols:['foto','fabrica','tipo','modelo','serie','idint','estado'],flt:['fabrica','tipo','estado']},
+repuestos:{t:'Repuestos y piezas',s1:'repuesto',f:[['maquina','Máquina','ref',1,'maquinas'],['nombre','Nombre de la pieza','text',1],['pn','Número de parte (opcional)','text'],['cant','Cantidad requerida','number'],['desc','Descripción','text'],['motivo','Motivo del requerimiento','text'],['prioridad','Prioridad','sel',1,['Baja','Media','Alta','Crítica']],['fsol','Fecha de solicitud','date'],['cot','Número de cotización','text'],['oc','Número de orden de compra','text'],['precio','Precio unitario (opcional)','number'],['moneda','Moneda','sel',0,['GTQ','USD','EUR']],['fent','Fecha estimada de entrega','date'],['estado','Estado del repuesto','sel',1,['Pendiente de solicitar','Solicitud enviada','Pendiente de cotización','Cotizado','Pendiente de aprobación','Ordenado','En tránsito','Recibido','Instalado','Cancelado']],['foto','Fotografía de la pieza','img'],['obs','Observaciones adicionales','area']],cols:['foto','nombre','pn','cant','maquina','prioridad','estado','fent'],flt:['_fab','maquina','prioridad','estado']},
+soporte:{t:'Reportes de servicio (soporte y mantenimiento)',s1:'intervención',f:[['maquina','Máquina','ref',1,'maquinas'],['fecha','Fecha de visita','date',1],['fentrega','Fecha de cierre / entrega','date'],['nrep','Nº de reporte','text'],['tecnico','Técnico responsable','text'],['ttel','Teléfono del técnico','tel'],['tipo','Tipo de servicio (marca los que apliquen)','chk',0,TS],['problema','Problema reportado','area'],['causa','Causa','area'],['diag','Diagnóstico adicional','area'],['trabajos','Trabajos realizados','area'],['params','Parámetros modificados','area'],['piezas','Piezas reemplazadas','area'],['recom','Recomendaciones','area'],['final','Estado final de la máquina','sel',0,MS],['adj','Fotografía adjunta','img'],['recibe','Nombre del cliente que recibe','text'],['cargo','Cargo / puesto del cliente','text'],['ctel','Teléfono del cliente','tel'],['firma','Firma del cliente (lápiz o dedo)','sig'],['tfirma','Firma del técnico (opcional)','sig']],cols:['fecha','maquina','tipo','tecnico','final'],flt:['_fab','maquina']}};
+const DEF=()=>({dongles:{freg:today(),estado:'Activa'},maquinas:{estado:'Operativa'},repuestos:{cant:1,prioridad:'Media',fsol:today(),moneda:'GTQ',estado:'Pendiente de solicitar'},soporte:{fecha:today(),nrep:'SR-'+String(D.soporte.length+1).padStart(4,'0')}});
+const NAV=[['dash','Dashboard','▦'],['fabricas','Fábricas','🏭'],['dongles','Dongles','🔑'],['maquinas','Maquinaria','⚙️'],['repuestos','Repuestos','🔩'],['soporte','Reportes de servicio','🛠️'],['rep','Reportes','📄'],['cfg','Configuración','☰']];
+const C0=()=>({soft:['Morgan 2Design','Morgan 2Tetrix','Morgan 2Capture','Morgan 2DLight','Morgan Analytics 2','Otros'],fab:['Morgan Tecnica','Richpeace','ATP','TKT','Gerber','Otro'],cat:{'Cortadoras automáticas':['NEXT 1','NEXT 2','NEXT 2 Delta','REX'],'Tendedoras':['FOX','FOX 2 Delta','TWIST','JOKER'],'Plotters':['Richpeace','ATP','TKT DOT','Gerber','Otros'],'Equipos adicionales':['Conveyors','Etiquetadoras','Bordadoras','Otros equipos industriales']},logo:''});
+let DB=null,D={},C=C0(),V='dash',Q='',F={},FAB,MAQ,RI=-1,RF='',DLC=null;
+/* ---------- persistencia (IndexedDB; capa aislada para migrar a Supabase) ---------- */
+const idb=(s,m,f)=>DB?new Promise(r=>{try{const t=DB.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>r(q.result);t.onerror=()=>r()}catch{r()}}):Promise.resolve();
+async function put(s,x){x.mod=new Date().toISOString();x.creado=x.creado||x.mod;const i=D[s].findIndex(y=>y.id==x.id);i<0?D[s].push(x):D[s][i]=x;await idb(s,'readwrite',o=>o.put(x))}
+async function rem(s,id){D[s]=D[s].filter(x=>x.id!=id);await idb(s,'readwrite',o=>o.delete(id));
+ if(s=='fabricas'){for(const x of D.dongles.filter(x=>x.fabrica==id))await rem('dongles',x.id);for(const x of D.maquinas.filter(x=>x.fabrica==id))await rem('maquinas',x.id)}
+ if(s=='maquinas')for(const t of['repuestos','soporte'])for(const x of D[t].filter(x=>x.maquina==id))await rem(t,x.id)}
+const saveC=()=>{C.id='cfg';return idb('cfg','readwrite',o=>o.put(C))};
+async function init(){
+ try{DB=await new Promise((res,rej)=>{const q=indexedDB.open('msm',1);q.onupgradeneeded=()=>[...ST5,'cfg'].forEach(s=>q.result.createObjectStore(s,{keyPath:'id'}));q.onsuccess=()=>res(q.result);q.onerror=()=>rej()})}catch{DB=null}
+ for(const s of ST5)D[s]=(await idb(s,'readonly',o=>o.getAll()))||[];
+ const c=await idb('cfg','readonly',o=>o.get('cfg'));if(c)C={...C0(),...c};
+ try{const t=localStorage.getItem('msm-theme');if(t)document.documentElement.dataset.theme=t}catch{}
+ try{DLC=await claude.use('downloads')}catch{}
+ if(!DB)toast('Almacenamiento local no disponible: los datos no se conservarán');
+ render()}
+/* ---------- utilidades ---------- */
+const fab=id=>D.fabricas.find(x=>x.id==id),maq=id=>D.maquinas.find(x=>x.id==id);
+const fd=(s,k)=>S[s].f.find(f=>f[0]==k);
+const opts=o=>Array.isArray(o)?o:o=='soft'?C.soft:o=='fab'?C.fab:Object.keys(C.cat);
+const L=(s,id)=>{const x=D[s].find(y=>y.id==id);return !x?'—':s=='fabricas'?x.nombre:s=='dongles'?x.serie:`${x.modelo} · ${x.serie||x.idint||'s/n'} (${fab(x.fabrica)?.nombre||'—'})`};
+const L2=(s,x)=>s=='repuestos'?x.nombre:s=='soporte'?`Visita ${x.fecha} · ${maq(x.maquina)?.modelo||''}`:s=='maquinas'?`${x.modelo} ${x.serie||''}`:L(s,x.id);
+const fabId=(s,x)=>s=='fabricas'?x.id:(s=='repuestos'||s=='soporte')?maq(x.maquina)?.fabrica:x.fabrica;
+const txt=(s,x,k)=>{if(k=='_fab')return L('fabricas',fabId(s,x));const f=fd(s,k);return f&&f[2]=='ref'?L(f[4],x[k]):(x[k]??'')};
+const hd=(s,k)=>k=='_fab'?'Fábrica':fd(s,k)[1].replace(/ \(opcional\)/,'');
+const BC={g:['Activa','Actualizada','Operativa','Recibido','Instalado','Baja'],y:['Pendiente de actualización','Media','Pendiente de solicitar','Pendiente de cotización','Pendiente de aprobación','En mantenimiento','Solicitud enviada','Cotizado'],o:['Alta','En tránsito','Ordenado','Detenida'],r:['Crítica','Dañada','Extraviada','Fuera de servicio','Cancelado'],n:['Inactiva']};
+const bc=v=>Object.keys(BC).find(k=>BC[k].includes(v))||'b';
+function toast(m){const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+const md=h=>{$('#md').innerHTML=`<div class="mc">${h}</div>`;$('#md').hidden=false},cl=()=>{$('#md').hidden=true};
+const ask=(m,ok='Eliminar')=>new Promise(r=>{md(`<p>${m}</p><div class="bt"><button class="b" data-x="0">Cancelar</button><button class="b ${ok=='Eliminar'?'d':'p'}" data-x="1">${ok}</button></div>`);$('#md').onclick=e=>{const x=e.target.dataset.x;if(x!=null||e.target.id=='md'){cl();r(x=='1')}}});
+async function save(name,data){if(save.busy)return;save.busy=1;setTimeout(()=>save.busy=0,4000);if(!DLC){const b=data instanceof Blob?data:new Blob([data],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();save.busy=0;return}try{await DLC.save({filename:name,data})}catch(e){if(e?.code!='declined')toast('No se pudo guardar el archivo')}finally{save.busy=0}}
+const rsz=(f,max=900)=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};im.src=URL.createObjectURL(f)});
+/* ---------- vistas ---------- */
+function render(){
+ $('#nav').innerHTML=NAV.map(n=>`<a data-a="nav" data-v="${n[0]}" class="${V==n[0]||(V=='fab'&&n[0]=='fabricas')||(V=='maq'&&n[0]=='maquinas')?'on':''}">${n[2]} ${n[1]}</a>`).join('');
+ $('#main').innerHTML=Q?search():({dash,fab:fabV,maq:maqV,rep:repV,cfg:cfgV}[V]||(()=>lv(V)))()}
+function dash(){const n=l=>D.repuestos.filter(x=>l.includes(x.estado)).length;
+ const cs=[['Fábricas registradas',D.fabricas.length,'fabricas'],['Dongles registradas',D.dongles.length,'dongles'],['Máquinas registradas',D.maquinas.length,'maquinas'],['Repuestos pendientes de solicitar',n(['Pendiente de solicitar']),'repuestos'],['Repuestos solicitados',n(['Solicitud enviada','Pendiente de cotización','Cotizado','Pendiente de aprobación','Ordenado']),'repuestos'],['Pendientes de recibir',n(['Ordenado','En tránsito']),'repuestos'],['Repuestos instalados',n(['Instalado']),'repuestos']];
+ const act=ST5.flatMap(s=>D[s].map(x=>({s,x}))).sort((a,b)=>b.x.mod.localeCompare(a.x.mod)).slice(0,8);
+ return `<h1>Dashboard</h1><div class="grid">${cs.map(c=>`<a class="card st" data-a="nav" data-v="${c[2]}"><b>${c[1]}</b><span>${c[0]}</span></a>`).join('')}</div><div class="card"><h3>Actividad reciente</h3>${act.length?act.map(a=>`<div class="ar"><span class="bd b">${S[a.s].s1}</span> ${esc(L2(a.s,a.x))}<small>${a.x.creado==a.x.mod?'creado':'modificado'} · ${new Date(a.x.mod).toLocaleString('es')}</small></div>`).join(''):'<p class="mu">Sin actividad todavía. Registra una fábrica o carga datos de prueba en Configuración.</p>'}</div>`}
+function rows(s){const g=F[s]||(F[s]={q:'',f:{}}),q=g.q.toLowerCase();
+ return D[s].filter(x=>(!q||S[s].f.some(f=>f[2]!='img'&&String(txt(s,x,f[0])).toLowerCase().includes(q)))&&Object.entries(g.f).every(([k,v])=>!v||(k=='_fab'?fabId(s,x)==v:x[k]==v)))
+ .sort((a,b)=>s=='soporte'?(b.fecha||'').localeCompare(a.fecha||''):(b.creado||'').localeCompare(a.creado||''))}
+function cell(s,x,k){const v=x[k],f=fd(s,k);
+ if(f&&f[2]=='img')return v?`<img class="th" src="${esc(v)}">`:'';
+ if(s=='repuestos'&&k=='estado')return`<select class="bs" data-st="${x.id}">${opts(f[4]).map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+ if(['estado','prioridad','final'].includes(k))return v?`<span class="bd ${bc(v)}">${esc(v)}</span>`:'';
+ return esc(txt(s,x,k))}
+function tbl(s,l,cols=S[s].cols){if(!l.length)return'<p class="mu">Sin registros.</p>';
+ return `<div class="tw"><table><thead><tr>${cols.map(k=>`<th>${hd(s,k)}</th>`).join('')}<th></th></tr></thead><tbody>${l.map(x=>`<tr>${cols.map(k=>`<td>${cell(s,x,k)}</td>`).join('')}<td class="ac">${s=='soporte'?`<button class="b" data-a="pdf" data-i="${x.id}">PDF</button>`:''}${s=='fabricas'||s=='maquinas'?`<button class="b" data-a="go" data-s="${s}" data-i="${x.id}">Ver</button>`:''}<button class="b" data-a="edit" data-s="${s}" data-i="${x.id}" title="Editar">✎</button><button class="b d" data-a="del" data-s="${s}" data-i="${x.id}" title="Eliminar">🗑</button></td></tr>`).join('')}</tbody></table></div>`}
+function filt(s,k,g){let o;if(k=='_fab')o=D.fabricas.map(x=>[x.id,x.nombre]);else{const f=fd(s,k);o=f[2]=='ref'?D[f[4]].map(x=>[x.id,L(f[4],x.id)]):opts(f[4]).map(x=>[x,x])}
+ return `<select data-ff="${s}|${k}"><option value="">${k=='_fab'?'Fábrica':hd(s,k)}: todos</option>${o.map(([v,l])=>`<option value="${esc(v)}" ${g.f[k]==v?'selected':''}>${esc(l)}</option>`).join('')}</select>`}
+function lv(s){const g=F[s]||(F[s]={q:'',f:{}});
+ return `<div class="bar"><h1>${S[s].t}</h1><button class="b p" data-a="new" data-s="${s}">+ Nuevo</button></div><div class="bar fl"><input type="search" placeholder="Buscar en ${S[s].t.toLowerCase()}…" value="${esc(g.q)}" data-fq="${s}">${S[s].flt.map(k=>filt(s,k,g)).join('')}</div><div id="tb">${tbl(s,rows(s))}</div>`}
+const kv=a=>`<div class="card kv">${a.map(([k,v])=>`<div><small>${k}</small>${esc(v||'—')}</div>`).join('')}</div>`;
+function fabV(){const f=fab(FAB);if(!f)return lv('fabricas');const ms=D.maquinas.filter(x=>x.fabrica==f.id),rs=D.repuestos.filter(x=>ms.some(m=>m.id==x.maquina));
+ return `<div class="bar"><button class="b" data-a="nav" data-v="fabricas">← Fábricas</button><h1>${esc(f.nombre)}</h1><button class="b" data-a="edit" data-s="fabricas" data-i="${f.id}">Editar</button></div>${kv([['País',f.pais],['Ubicación',f.ubicacion],['Contacto',f.contacto],['Teléfono',f.telefono],['Correo',f.correo],['Observaciones',f.obs]])}
+ <div class="bar"><h3>Dongles</h3><button class="b p" data-a="new" data-s="dongles" data-pre="fabrica=${f.id}">+ Dongle</button></div>${tbl('dongles',D.dongles.filter(x=>x.fabrica==f.id))}
+ <div class="bar"><h3>Maquinaria</h3><button class="b p" data-a="new" data-s="maquinas" data-pre="fabrica=${f.id}">+ Máquina</button></div>${tbl('maquinas',ms)}
+ <div class="bar"><h3>Solicitudes de repuestos</h3></div>${tbl('repuestos',rs)}`}
+function maqV(){const m=maq(MAQ);if(!m)return lv('maquinas');const rs=D.repuestos.filter(x=>x.maquina==m.id),ss=D.soporte.filter(x=>x.maquina==m.id).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+ return `<div class="bar"><button class="b" data-a="nav" data-v="maquinas">← Maquinaria</button><h1>${esc(m.modelo)} <small>${esc(fab(m.fabrica)?.nombre||'')}</small></h1><button class="b" data-a="edit" data-s="maquinas" data-i="${m.id}">Editar</button></div>
+ ${m.foto?`<img class="big" src="${esc(m.foto)}">`:''}${kv([['Tipo',m.tipo],['Fabricante',m.fabricante],['Serie',m.serie],['ID interno',m.idint],['Año',m.anio],['Estado',m.estado],['Observaciones',m.obs]])}
+ <div class="card"><h3>Notas técnicas y piezas por identificar</h3><p class="pre">${esc(m.notas||'—')}</p></div>
+ <div class="bar"><h3>Repuestos y piezas requeridas</h3><button class="b p" data-a="new" data-s="repuestos" data-pre="maquina=${m.id}">+ Pieza</button></div>${tbl('repuestos',rs,['foto','nombre','pn','cant','prioridad','estado','fent'])}
+ <div class="bar"><h3>Historial de soporte</h3><button class="b p" data-a="new" data-s="soporte" data-pre="maquina=${m.id}">+ Intervención</button></div>
+ ${ss.length?ss.map(x=>`<div class="card"><div class="bar"><b>${esc(x.fecha)} · ${esc(x.tecnico||'')}</b>${x.final?`<span class="bd ${bc(x.final)}">${esc(x.final)}</span>`:''}<span><button class="b" data-a="pdf" data-i="${x.id}">PDF</button> <button class="b" data-a="edit" data-s="soporte" data-i="${x.id}">✎</button> <button class="b d" data-a="del" data-s="soporte" data-i="${x.id}">🗑</button></span></div>${[['tipo','Tipo de servicio'],['problema','Problema reportado'],['diag','Diagnóstico'],['trabajos','Trabajos realizados'],['params','Parámetros modificados'],['piezas','Piezas reemplazadas'],['recom','Recomendaciones']].filter(([k])=>x[k]).map(([k,l])=>`<p><small>${l}</small><br>${esc(x[k])}</p>`).join('')}${x.adj?`<img class="big" src="${esc(x.adj)}">`:''}${x.firma?`<small>Firma del cliente:</small><img class="big" src="${esc(x.firma)}" style="background:#fff">`:'<small>Sin firma del cliente</small>'}</div>`).join(''):'<p class="mu">Sin intervenciones registradas.</p>'}`}
+function search(){const q=Q.toLowerCase(),m=v=>String(v||'').toLowerCase().includes(q),R=[];
+ D.fabricas.filter(x=>m(x.nombre)).forEach(x=>R.push(['fabricas',x,x.nombre,x.pais]));
+ D.dongles.filter(x=>m(x.serie)).forEach(x=>R.push(['dongles',x,'Dongle '+x.serie,L('fabricas',x.fabrica)]));
+ D.maquinas.filter(x=>m(x.serie)||m(x.modelo)||m(x.idint)).forEach(x=>R.push(['maquinas',x,x.modelo+' · '+(x.serie||x.idint||''),L('fabricas',x.fabrica)]));
+ D.repuestos.filter(x=>m(x.nombre)||m(x.pn)).forEach(x=>R.push(['repuestos',x,x.nombre+(x.pn?' · '+x.pn:''),L('maquinas',x.maquina)]));
+ return `<h1>Resultados para «${esc(Q)}»</h1><br>`+(R.length?R.map(r=>`<a class="card sri" data-a="go" data-s="${r[0]}" data-i="${r[1].id}"><span class="bd b">${S[r[0]].s1}</span> <b>${esc(r[2])}</b><small>${esc(r[3]||'')}</small></a>`).join(''):'<p class="mu">Sin resultados.</p>')}
+/* ---------- formularios ---------- */
+function inp(f,v){const[k,l,t,r,o]=f,n=`name="${k}" ${r?'required':''}`;
+ if(t=='chk'){const cu=String(v||'').split('; ');return`<div class="ck">${o.map(x=>`<label class="cb"><input type="checkbox" data-chk="${k}" value="${esc(x)}" ${cu.includes(x)?'checked':''}> ${esc(x)}</label>`).join('')}<input type="hidden" name="${k}" value="${esc(v||'')}"></div>`}
+ if(t=='sig')return`<div class="im"><canvas data-sig="${k}" width="700" height="220" style="width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--bd);border-radius:8px;touch-action:none;display:block"></canvas><button type="button" class="b" data-a="sigc" style="margin-top:6px">Borrar firma</button><input type="hidden" name="${k}" value="${esc(v||'')}"></div>`;
+ if(t=='area')return`<textarea ${n} rows="3">${esc(v)}</textarea>`;
+ if(t=='img')return`<div class="im"><img id="p_${k}" src="${esc(v||'')}" ${v?'':'hidden'}><input type="file" accept="image/*" data-img="${k}"><input type="hidden" name="${k}" value="${esc(v||'')}"></div>`;
+ if(t=='ref')return`<select ${n}><option value="">— Seleccionar —</option>${D[o].map(x=>`<option value="${x.id}" ${x.id==v?'selected':''}>${esc(L(o,x.id))}</option>`).join('')}</select>`;
+ if(t=='sel')return`<select ${n}><option value="">— Seleccionar —</option>${opts(o).map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ return`<input ${n} type="${t}" value="${esc(v)}" ${t=='number'?'min="0" step="any"':''} ${k=='modelo'?'list="ml"':''}>`}
+function form(s,id,pre={}){const o=id?D[s].find(x=>x.id==id):{...DEF()[s],...pre};
+ md(`<form id="fm" data-s="${s}" data-i="${id||''}"><h2>${id?'Editar':'Nuevo'} · ${S[s].s1}</h2><div class="fg">${S[s].f.map(f=>{const g=['chk','sig'].includes(f[2])?'div':'label';return`<${g} class="${['area','img','chk','sig'].includes(f[2])?'lb w':'lb'}">${f[1]}${f[3]?' *':''}${inp(f,o[f[0]])}</${g}>`}).join('')}</div>${s=='maquinas'?`<datalist id="ml">${[...new Set(Object.values(C.cat).flat())].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}<div class="bt"><button type="button" class="b" data-a="cl">Cancelar</button><button class="b p">Guardar</button></div></form>`);initSig()}
+/* ---------- firma y PDF de servicio ---------- */
+const flat=c=>{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,t.height);g.drawImage(c,0,0);return t.toDataURL('image/jpeg',.92)};
+function initSig(){document.querySelectorAll('canvas[data-sig]').forEach(c=>{const g=c.getContext('2d'),h=c.parentNode.querySelector('input[type=hidden]');g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#000';
+ if(h.value){const i=new Image();i.onload=()=>g.drawImage(i,0,0,c.width,c.height);i.src=h.value}
+ let dr=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{dr=1;c.dataset.d=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e));e.preventDefault()};
+ c.onpointermove=e=>{if(dr){g.lineTo(...pt(e));g.stroke()}};
+ c.onpointerup=c.onpointercancel=c.onpointerleave=()=>{if(dr){dr=0;h.value=flat(c)}}})}
+function pdfSvc(id){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return toast('Librería PDF no disponible en esta vista');
+ const x=D.soporte.find(r=>r.id==id),m=maq(x.maquina)||{},fb=fab(m.fabrica)||{},p=new J({unit:'mm',format:'a4'}),W=182,B=14;let y=14;
+ const pg=n=>{if(y+n>282){p.addPage();y=16}},hd2=t=>p.setFont('helvetica','bold').setFontSize(9).setTextColor(18,48,107).text(t,B,y),nm=()=>p.setFont('helvetica','normal').setFontSize(10).setTextColor(0);
+ const lx=C.logo?B+38:B;if(C.logo)try{p.addImage(C.logo,'JPEG',B,y,32,16)}catch{}
+ p.setFont('helvetica','bold').setFontSize(16).setTextColor(18,48,107).text('REPORTE DE SERVICIO TÉCNICO',lx,y+7);p.setFont('helvetica','normal').setFontSize(9).setTextColor(100).text('Generado: '+new Date().toLocaleString('es'),lx,y+13);y+=22;
+ p.setDrawColor(18,48,107).line(B,y-4,B+W,y-4);
+ const kvp=(a,b,xx,yy)=>{p.setFont('helvetica','normal').setFontSize(8).setTextColor(110).text(a,xx,yy);p.setFontSize(10).setTextColor(0).text(String(b||'-'),xx,yy+5)};
+ kvp('FÁBRICA / CLIENTE',fb.nombre,B,y);kvp('FECHA DE VISITA',x.fecha,B+100,y);y+=12;
+ kvp('MÁQUINA / MODELO',(m.modelo||'')+(m.tipo?' ('+m.tipo+')':''),B,y);kvp('NÚMERO DE SERIE (SN)',m.serie,B+100,y);y+=12;
+ kvp('ID INTERNO',m.idint,B,y);kvp('TÉCNICO RESPONSABLE',x.tecnico,B+100,y);y+=14;
+ hd2('TIPO DE SERVICIO');y+=6;nm();const sel=String(x.tipo||'').split('; ');
+ TS.forEach((t,i)=>{const cx=B+(i%2)*95,cy=y+Math.floor(i/2)*7;p.setDrawColor(0).rect(cx,cy-3.5,4.5,4.5);if(sel.includes(t)){p.setFont('helvetica','bold').text('X',cx+1.1,cy+0.1);nm()}p.text(t,cx+7,cy)});y+=Math.ceil(TS.length/2)*7+4;
+ [['Problema reportado',x.problema],['Diagnóstico',x.diag],['Trabajos realizados',x.trabajos],['Parámetros modificados',x.params],['Piezas reemplazadas',x.piezas],['Recomendaciones',x.recom],['Estado final de la máquina',x.final]].forEach(([t,v])=>{const l=p.splitTextToSize(v||'-',W);pg(10+l.length*5);hd2(t.toUpperCase());y+=5;nm();p.text(l,B,y);y+=l.length*5+3});
+ pg(52);y+=4;hd2('RECIBIDO A CONFORMIDAD');y+=3;if(x.firma)try{p.addImage(x.firma,'PNG',B,y,70,22)}catch{}
+ y+=24;p.setDrawColor(0).line(B,y,B+80,y);nm().setFontSize(9);p.text(x.recibe||'Nombre y firma del cliente',B,y+5);p.line(B+100,y,B+180,y);p.text('Técnico: '+(x.tecnico||''),B+100,y+5);
+ save('servicio-'+String(m.serie||m.modelo||'maquina').replace(/[^a-zA-Z0-9-]+/g,'_')+'-'+x.fecha+'.pdf',p.output('blob'))}
+/* ---------- PDF con formato de reporte (tabla con bordes) ---------- */
+function pdfSvc2(id){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return toast('Librería PDF no disponible en esta vista');
+ const x=D.soporte.find(r=>r.id==id),m=maq(x.maquina)||{},fb=fab(m.fabrica)||{},p=new J({unit:'mm',format:'a4'}),X=15,W=180;let y=14;
+ p.setLineWidth(.3).setDrawColor(0).setTextColor(0);
+ const pg=n=>{if(y+n>284){p.addPage();y=14}},box=(a,b,w,h)=>p.rect(a,b,w,h);
+ const fld=(a,w,h,l,v)=>{box(a,y,w,h);p.setFont('helvetica','bold').setFontSize(9).text(l,a+2,y+4.5);p.setFont('helvetica','normal').setFontSize(10).text(p.splitTextToSize(String(v||''),w-4),a+2,y+9.5)};
+ const band=t=>{pg(7);box(X,y,W,7);p.setFont('helvetica','bold').setFontSize(10).text(t,X+W/2,y+4.9,{align:'center'});y+=7};
+ const img=(d,a,b)=>{if(!d)return;try{p.addImage(d,String(d).indexOf('image/png')>0?'PNG':'JPEG',a,b,51,16)}catch(e){toast('No se pudo insertar una firma')}};
+ box(X,y,W,16);if(C.logo)try{p.addImage(C.logo,'JPEG',X+2,y+2,26,12)}catch{}
+ p.setFont('helvetica','bold').setFontSize(18).text('Reporte de servicio',X+W/2,y+10.5,{align:'center'});y+=16;
+ pg(13);fld(X,60,13,'Fecha de visita:',x.fecha);fld(X+60,70,13,'Fecha de cierre:',x.fentrega);fld(X+130,50,13,'Nº reporte:',x.nrep);y+=13;
+ band('Datos del técnico encargado.');pg(34);
+ fld(X,125,12,'Nombre:',x.tecnico);fld(X+125,55,12,'Teléfono:',x.ttel);y+=12;
+ fld(X,125,22,'Fábrica / ubicación del servicio:',[fb.nombre,fb.ubicacion].filter(Boolean).join(' - '));fld(X+125,55,22,'Firma:','');img(x.tfirma,X+127,y+5);y+=22;
+ band('Datos del cliente.');pg(34);
+ fld(X,125,12,'Nombre:',x.recibe);fld(X+125,55,12,'Teléfono:',x.ctel);y+=12;
+ fld(X,125,22,'Cargo / puesto:',x.cargo);fld(X+125,55,22,'Firma:','');img(x.firma,X+127,y+5);y+=22;
+ band('Descripción del equipo.');pg(16);
+ const cw=[36,30,34,34,24,22],hs=['Equipo.','Marca.','Modelo.','Nº de serie (SN).','ID interno.','Año.'],vs=[m.tipo,m.fabricante,m.modelo,m.serie,m.idint,m.anio];let cx=X;
+ cw.forEach((w,i)=>{box(cx,y,w,7);p.setFont('helvetica','bold').setFontSize(9).text(hs[i],cx+w/2,y+4.8,{align:'center'});box(cx,y+7,w,9);p.setFont('helvetica','normal').setFontSize(9).text(p.splitTextToSize(String(vs[i]||''),w-2),cx+w/2,y+12.3,{align:'center'});cx+=w});y+=16;
+ band('Tipo de servicio.');const bh=Math.ceil(TS.length/2)*7+3,sel=String(x.tipo||'').split('; ');pg(bh);box(X,y,W,bh);
+ TS.forEach((t,i)=>{const a=X+4+(i%2)*90,b=y+6+Math.floor(i/2)*7;p.rect(a,b-3.5,4.5,4.5);if(sel.includes(t))p.setFont('helvetica','bold').setFontSize(10).text('X',a+1.1,b-0.1);p.setFont('helvetica','normal').setFontSize(10).text(t,a+7,b)});y+=bh;
+ band('Diagnóstico del equipo.');
+ const col=[['Falla.',x.problema],['Causa.',x.causa||x.diag],['Solución.',x.trabajos]];p.setFont('helvetica','normal').setFontSize(10);
+ const ls=col.map(c=>p.splitTextToSize(String(c[1]||''),56)),h2=Math.max(45,Math.max(...ls.map(l=>l.length))*4.6+4);pg(7+h2);
+ col.forEach((c,i)=>{box(X+i*60,y,60,7);p.setFont('helvetica','bold').setFontSize(10).text(c[0],X+i*60+30,y+4.9,{align:'center'});box(X+i*60,y+7,60,h2);p.setFont('helvetica','normal').setFontSize(10).text(ls[i],X+i*60+2,y+12.5)});y+=7+h2;
+ band('Observaciones.');
+ const ob=[['Diagnóstico adicional: ',x.causa?x.diag:''],['Parámetros modificados: ',x.params],['Piezas reemplazadas: ',x.piezas],['Recomendaciones: ',x.recom],['Estado final de la máquina: ',x.final]].filter(a=>a[1]).map(a=>a[0]+a[1]);
+ p.setFont('helvetica','normal').setFontSize(10);const ol=ob.flatMap(a=>p.splitTextToSize(a,W-4)),oh=Math.max(35,ol.length*4.6+4);pg(oh);box(X,y,W,oh);p.text(ol,X+2,y+5.5);y+=oh;
+ p.setFontSize(8).setTextColor(110).text('Generado: '+new Date().toLocaleString('es'),X,Math.min(y+5,292));
+ save('servicio-'+String(m.serie||m.modelo||'maquina').replace(/[^a-zA-Z0-9-]+/g,'_')+'-'+x.fecha+'.pdf',p.output('blob'))}
+/* ---------- reportes ---------- */
+const RP=[['Inventario de dongles por fábrica','dongles',['_fab','serie','software','version','depto','equipo','estado','fact'],0,1],['Inventario general de dongles','dongles',['serie','_fab','software','version','depto','equipo','estado','freg','fact'],0,0],['Maquinaria instalada por fábrica','maquinas',['_fab','tipo','modelo','serie','idint','anio','estado'],0,1],['Repuestos requeridos por máquina','repuestos',['maquina','nombre','pn','cant','prioridad','estado','fent'],0,1],['Repuestos pendientes por fábrica','repuestos',['_fab','maquina','nombre','pn','cant','prioridad','estado'],x=>!['Recibido','Instalado','Cancelado'].includes(x.estado),1],['Repuestos pendientes de recibir','repuestos',['_fab','maquina','nombre','pn','cant','oc','estado','fent'],x=>['Ordenado','En tránsito'].includes(x.estado),1],['Historial de soporte técnico','soporte',['fecha','maquina','tecnico','problema','diag','trabajos','final'],0,1]];
+const rrows=()=>{const r=RP[RI];return D[r[1]].filter(x=>(!r[4]||!RF||fabId(r[1],x)==RF)&&(!r[3]||r[3](x))).sort((a,b)=>String(txt(r[1],a,r[2][0])).localeCompare(String(txt(r[1],b,r[2][0]))))};
+const rtab=()=>{const r=RP[RI];return `<table><thead><tr>${r[2].map(k=>`<th>${hd(r[1],k)}</th>`).join('')}</tr></thead><tbody>${rrows().map(x=>`<tr>${r[2].map(k=>`<td>${esc(txt(r[1],x,k))}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+const rhead=()=>`<div class="rh">${C.logo?`<img class="lg" src="${esc(C.logo)}">`:'<div class="lg">Logotipo</div>'}<div><h2 style="margin:0">${RP[RI][0]}</h2><small>Generado: ${new Date().toLocaleString('es')}${RF?' · '+esc(L('fabricas',RF)):''}</small></div></div>`;
+function repV(){return `<h1>Reportes</h1><br><div class="card nopr"><div class="bar fl">${RP.map((p,i)=>`<button class="b ${i==RI?'p':''}" data-a="rp" data-i="${i}">${p[0]}</button>`).join('')}</div>${RI>=0?`<div class="bar fl"><select data-rf="1"><option value="">Todas las fábricas</option>${D.fabricas.map(f=>`<option value="${f.id}" ${RF==f.id?'selected':''}>${esc(f.nombre)}</option>`).join('')}</select><button class="b p" data-a="rcsv">⬇ Excel (CSV)</button><button class="b" data-a="rhtml">⬇ HTML imprimible</button><button class="b" data-a="rprint">🖨 Imprimir / PDF</button></div>`:'<p class="mu">Elige un reporte. El logotipo se carga en Configuración.</p>'}</div>${RI>=0?`<div class="card tw" style="padding:14px">${rhead()}${rtab()}</div>`:''}`}
+/* ---------- configuración ---------- */
+const chips=(l,a,c)=>a.map(v=>`<span class="chip">${esc(v)}<a data-a="rm" data-l="${l}" data-c="${esc(c||'')}" data-v="${esc(v)}">×</a></span>`).join('');
+const addf=(l,ph,c='')=>`<form class="in" data-add="${l}" data-c="${esc(c)}"><input name="v" placeholder="${ph}" required><button class="b">Agregar</button></form>`;
+function cfgV(){return `<h1>Configuración</h1><br>
+<div class="card"><h3>Softwares Morgan</h3>${chips('soft',C.soft)}${addf('soft','Nuevo software')}</div>
+<div class="card"><h3>Fabricantes</h3>${chips('fab',C.fab)}${addf('fab','Nuevo fabricante')}</div>
+<div class="card"><h3>Categorías y modelos de máquinas</h3>${Object.entries(C.cat).map(([c,m])=>`<div class="ar"><b>${esc(c)}</b> <a data-a="rm" data-l="cat" data-v="${esc(c)}" style="color:#c0392b;cursor:pointer">eliminar categoría</a><br>${chips('mod',m,c)}${addf('mod','Nuevo modelo',c)}</div>`).join('')}${addf('cat','Nueva categoría')}</div>
+<div class="card"><h3>Logotipo de la empresa (reportes)</h3>${C.logo?`<img class="lg" src="${esc(C.logo)}"> `:''}<input type="file" accept="image/*" data-logo="1"></div>
+<div class="card"><h3>Datos</h3><div class="bar fl"><button class="b" data-a="exp">⬇ Exportar respaldo (JSON)</button><label class="b">⬆ Importar respaldo<input type="file" accept=".json" data-imp="1" hidden></label><button class="b" data-a="demo">Cargar datos de prueba</button><button class="b d" data-a="undemo">Eliminar datos de prueba</button></div><small>Los datos se guardan en este navegador (IndexedDB). Haz respaldos periódicos. · Versión 1.3</small></div>`}
+async function demo(){const f={id:uid(),nombre:'[PRUEBA] Textiles Demo',pais:'Guatemala',ubicacion:'Ciudad de prueba',contacto:'Contacto de prueba',telefono:'0000-0000',correo:'prueba@example.com',obs:'Datos de prueba',demo:1},m={id:uid(),fabrica:f.id,fabricante:'Morgan Tecnica',tipo:'Cortadoras automáticas',modelo:'NEXT 2',serie:'PRUEBA-M-001',idint:'M-01',anio:2020,estado:'Operativa',notas:'Dato de prueba',demo:1};
+ const r=(n,p,e)=>['repuestos',{id:uid(),maquina:m.id,nombre:n,cant:2,motivo:'Prueba',prioridad:p,fsol:today(),moneda:'USD',estado:e,demo:1}];
+ for(const[s,x]of[['fabricas',f],['dongles',{id:uid(),serie:'PRUEBA-D-001',fabrica:f.id,software:'Morgan 2Design',version:'0.0',depto:'Corte',freg:today(),estado:'Activa',demo:1}],['maquinas',m],r('[PRUEBA] Cuchilla','Alta','Pendiente de solicitar'),r('[PRUEBA] Sensor','Media','En tránsito'),['soporte',{id:uid(),maquina:m.id,fecha:today(),tecnico:'Técnico de prueba',problema:'Problema de prueba',final:'Operativa',demo:1}]])await put(s,x)}
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(e.target.id=='md')cl();if(!t)return;const d=t.dataset,a=d.a;
+ if(a=='nav'){V=d.v;Q='';$('#q').value='';FAB=MAQ=null;$('#sb').classList.remove('open');render()}
+ else if(a=='menu')$('#sb').classList.toggle('open');
+ else if(a=='theme'){const r=document.documentElement,dk=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0c1322',n=dk?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('msm-theme',n)}catch{}}
+ else if(a=='cl')cl();
+ else if(a=='pdf')pdfSvc2(d.i);
+ else if(a=='sigc'){const c=t.parentNode.querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.d;t.parentNode.querySelector('input[type=hidden]').value=''}
+ else if(a=='go'){Q='';$('#q').value='';if(d.s=='fabricas'){V='fab';FAB=d.i}else if(d.s=='maquinas'){V='maq';MAQ=d.i}else if(d.s=='repuestos'){V='maq';MAQ=D.repuestos.find(x=>x.id==d.i)?.maquina}else{V='dongles';F.dongles={q:L('dongles',d.i),f:{}}}render()}
+ else if(a=='new')form(d.s,'',d.pre?Object.fromEntries(new URLSearchParams(d.pre)):{});
+ else if(a=='edit')form(d.s,d.i);
+ else if(a=='del'){const x=D[d.s].find(y=>y.id==d.i),extra=d.s=='fabricas'?' Se eliminarán también sus dongles, máquinas, repuestos e intervenciones.':d.s=='maquinas'?' Se eliminarán también sus repuestos e intervenciones.':'';if(await ask(`¿Eliminar «${esc(L2(d.s,x))}»?${extra} Esta acción no se puede deshacer.`)){await rem(d.s,d.i);if(d.s=='fabricas'&&V=='fab')V='fabricas';if(d.s=='maquinas'&&V=='maq')V='maquinas';render();toast('Registro eliminado')}}
+ else if(a=='rp'){RI=+d.i;render()}
+ else if(a=='rcsv'){const r=RP[RI],q=v=>'"'+String(v).replace(/"/g,'""')+'"';save(`reporte-${today()}.csv`,'\ufeff'+[r[2].map(k=>hd(r[1],k)),...rrows().map(x=>r[2].map(k=>txt(r[1],x,k)))].map(l=>l.map(q).join(',')).join('\n'))}
+ else if(a=='rhtml')save(`reporte-${today()}.html`,`<!DOCTYPE html><meta charset="utf-8"><title>${RP[RI][0]}</title><style>body{font:13px sans-serif;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px;text-align:left}th{background:#12306b;color:#fff}.rh{display:flex;gap:14px;align-items:center;border-bottom:2px solid #12306b;margin-bottom:10px;padding-bottom:8px}.lg{height:52px;min-width:90px}small{color:#666}</style>${rhead()}${rtab()}`);
+ else if(a=='rprint'){try{window.print()}catch{toast('Usa «HTML imprimible» y guarda como PDF desde el navegador')}}
+ else if(a=='rm'){const v=d.v;if(d.l=='cat')delete C.cat[v];else if(d.l=='mod')C.cat[d.c]=C.cat[d.c].filter(x=>x!=v);else C[d.l]=C[d.l].filter(x=>x!=v);await saveC();render()}
+ else if(a=='exp')save(`respaldo-morgan-${today()}.json`,JSON.stringify({app:'msm',version:1,fecha:new Date().toISOString(),config:C,datos:Object.fromEntries(ST5.map(s=>[s,D[s]]))},null,1));
+ else if(a=='demo'){await demo();render();toast('Datos de prueba cargados')}
+ else if(a=='undemo'){if(await ask('¿Eliminar todos los registros marcados como PRUEBA?')){for(const s of ST5.slice().reverse())for(const x of D[s].filter(x=>x.demo))await rem(s,x.id);render();toast('Datos de prueba eliminados')}}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=f.dataset;
+ if(d.add){const v=f.elements.v.value.trim();if(!v)return;if(d.add=='cat'){C.cat[v]=C.cat[v]||[]}else if(d.add=='mod'){if(!C.cat[d.c].includes(v))C.cat[d.c].push(v)}else if(!C[d.add].includes(v))C[d.add].push(v);await saveC();render();return}
+ if(f.id=='fm'){document.querySelectorAll('canvas[data-sig]').forEach(c=>{if(c.dataset.d)c.parentNode.querySelector('input[type=hidden]').value=flat(c)});const s=d.s,old=d.i?D[s].find(x=>x.id==d.i):{id:uid()},o={...old};
+  for(const[k,,t]of S[s].f){const v=f.elements[k].value.trim();o[k]=t=='number'&&v!==''?Number(v):v}
+  if(s=='dongles'){const du=D.dongles.find(x=>x.serie.toLowerCase()==o.serie.toLowerCase()&&x.id!=o.id);if(du&&!await ask(`⚠️ El número de serie «${esc(o.serie)}» ya está registrado en ${esc(L('fabricas',du.fabrica))}. ¿Guardar de todos modos?`,'Guardar'))return}
+  await put(s,o);cl();render();toast('Guardado')}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+ if(d.chk){const w=t.closest('.ck');w.querySelector('input[type=hidden]').value=[...w.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value).join('; ')}
+ else if(d.st){const r=D.repuestos.find(x=>x.id==d.st);r.estado=t.value;await put('repuestos',r);toast('Estado actualizado');render()}
+ else if(d.ff){const[s,k]=d.ff.split('|');F[s].f[k]=t.value;$('#tb').innerHTML=tbl(s,rows(s))}
+ else if(d.rf){RF=t.value;render()}
+ else if(d.img&&t.files[0]){const u=await rsz(t.files[0]),p=$('#p_'+d.img);t.parentNode.querySelector('input[type=hidden]').value=u;p.src=u;p.hidden=false}
+ else if(d.logo&&t.files[0]){C.logo=await rsz(t.files[0],400);await saveC();render()}
+ else if(d.imp&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.app!='msm')throw 0;for(const s of ST5)for(const x of j.datos[s]||[])await put(s,x);if(j.config){C={...C0(),...j.config};await saveC()}render();toast('Respaldo importado')}catch{toast('Archivo de respaldo no válido')}}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.fq){F[d.fq].q=t.value;$('#tb').innerHTML=tbl(d.fq,rows(d.fq))}
+ else if(t.id=='q'){Q=t.value.trim();render()}});
+init();
+</script></body></html>
